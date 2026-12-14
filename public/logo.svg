@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 92" role="img" aria-label="C&amp;A Steel Group">
+  <g font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-style="italic" font-size="58">
+    <text x="6" y="60" fill="#0061A8" stroke="#fff" stroke-width="1.5" paint-order="stroke">C&amp;A</text>
+    <text x="146" y="60" fill="#2E2E2E" class="steel" stroke="#fff" stroke-width="1.5" paint-order="stroke">STEEL</text>
+  </g>
+  <g fill="#5d6b74"><rect x="6" y="70" width="140" height="3"/><rect x="6" y="76" width="140" height="3"/><rect x="6" y="82" width="140" height="3"/>
+  <rect x="270" y="70" width="144" height="3"/><rect x="270" y="76" width="144" height="3"/><rect x="270" y="82" width="144" height="3"/></g>
+  <text x="208" y="88" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="22" fill="#6b6b6b">GROUP</text>
+</svg>
