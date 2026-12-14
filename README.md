@@ -1,6 +1,6 @@
 # Amigo Secreto · C&A Steel Group
 
-App web para el sorteo del Amigo Secreto (18 personas). Página estática + Supabase.
+App web para el sorteo del Amigo Secreto (16 personas). Página estática + Supabase.
 
 - `supabase/schema.sql`: tablas y funciones. El sorteo se hace en `public.sortear`, con lock en el servidor.
 - `supabase/seed.sql`: **lista de participantes** (edítala aquí). Los PIN se generan en la base de datos.
