@@ -153,3 +153,11 @@ textarea { min-height: 84px; resize: vertical; }
 }
 .toast.ver { transform: translateX(-50%) translateY(0); }
 .nieve { font-size: 2.4rem; margin: 4px 0; }
+
+.deseos-lista li, .nota { overflow-wrap: anywhere; }
+.enlace {
+  display: inline-block; margin: 4px 0 0; padding: 6px 12px; border-radius: 10px;
+  background: var(--boton); color: #fff; font-weight: 700; text-decoration: none; font-size: .92rem;
+  white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle;
+}
+.enlace .sitio { font-weight: 400; opacity: .85; }

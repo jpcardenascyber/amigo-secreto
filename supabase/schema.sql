@@ -160,10 +160,10 @@ begin
   v := secreto.auth(p_id, p_pin);
   if v.id is null then return json_build_object('ok', false, 'error', 'PIN incorrecto'); end if;
   update secreto.participantes set
-    idea1 = nullif(left(trim(p_idea1), 200), ''),
-    idea2 = nullif(left(trim(p_idea2), 200), ''),
-    idea3 = nullif(left(trim(p_idea3), 200), ''),
-    nota  = nullif(left(trim(p_nota), 500), ''),
+    idea1 = nullif(left(trim(p_idea1), 600), ''),
+    idea2 = nullif(left(trim(p_idea2), 600), ''),
+    idea3 = nullif(left(trim(p_idea3), 600), ''),
+    nota  = nullif(left(trim(p_nota), 1000), ''),
     entro_at = coalesce(entro_at, now())
   where id = v.id;
   return secreto.estado(v.id);

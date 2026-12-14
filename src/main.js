@@ -91,11 +91,29 @@ function salir() {
   pintarDeseos();
 }
 
+// Convierte los enlaces http(s) de un texto en botones "🔗 Ver producto". Todo lo demás se escapa.
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+function conEnlaces(texto) {
+  const t = String(texto ?? '');
+  let html = '';
+  let ultimo = 0;
+  for (const m of t.matchAll(URL_RE)) {
+    let url = m[0].replace(/[.,;:!?)\]]+$/, '');          // quitar puntuación pegada al final
+    html += esc(t.slice(ultimo, m.index));
+    ultimo = m.index + url.length;
+    const href = /^https?:\/\//i.test(url) ? url : `https://${url}`;
+    let sitio = '';
+    try { sitio = new URL(href).hostname.replace(/^www\./, ''); } catch { html += esc(url); continue; }
+    html += `<a class="enlace" href="${esc(href)}" target="_blank" rel="noopener noreferrer nofollow">🔗 Ver producto <span class="sitio">(${esc(sitio)})</span></a>`;
+  }
+  return html + esc(t.slice(ultimo));
+}
+
 const listaDeseos = (d) => {
   const ideas = [d?.idea1, d?.idea2, d?.idea3].filter(Boolean);
   if (!ideas.length && !d?.nota) return '<p class="suave">Todavía no dejó su lista de deseos. Vuelve a mirar más adelante 😉</p>';
-  return `<ul class="deseos-lista">${ideas.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-    ${d?.nota ? `<p class="nota">📌 ${esc(d.nota)}</p>` : ''}`;
+  return `<ul class="deseos-lista">${ideas.map((i) => `<li>${conEnlaces(i)}</li>`).join('')}</ul>
+    ${d?.nota ? `<p class="nota">📌 ${conEnlaces(d.nota)}</p>` : ''}`;
 };
 
 // ───────── pestaña "Mi sorteo" ─────────
@@ -196,12 +214,13 @@ function pintarDeseos() {
     <div class="card">
       <h2>Mis deseos 📝</h2>
       <p class="suave">Hasta 3 ideas de regalo. Las verá solo quien te regala (y tú no sabrás quién es).</p>
+      <p class="suave">💡 Puedes pegar el enlace del producto (Falabella, Mercado Libre, etc.) junto a tu idea; a quien te regala le aparecerá como botón.</p>
       <form id="f-deseos">
-        <label for="d1">Idea 1</label><input id="d1" maxlength="200" value="${esc(d.idea1)}" placeholder="Ej.: Taza térmica" />
-        <label for="d2">Idea 2</label><input id="d2" maxlength="200" value="${esc(d.idea2)}" placeholder="Ej.: Libro de cocina" />
-        <label for="d3">Idea 3</label><input id="d3" maxlength="200" value="${esc(d.idea3)}" placeholder="Ej.: Polo talla M" />
+        <label for="d1">Idea 1</label><input id="d1" maxlength="600" value="${esc(d.idea1)}" placeholder="Ej.: Taza térmica" />
+        <label for="d2">Idea 2</label><input id="d2" maxlength="600" value="${esc(d.idea2)}" placeholder="Ej.: Audífonos https://…" />
+        <label for="d3">Idea 3</label><input id="d3" maxlength="600" value="${esc(d.idea3)}" placeholder="Ej.: Polo talla M" />
         <label for="dn">Nota (opcional)</label>
-        <textarea id="dn" maxlength="500" placeholder="Gustos, colores, tallas, alergias…">${esc(d.nota)}</textarea>
+        <textarea id="dn" maxlength="1000" placeholder="Gustos, colores, tallas, alergias…">${esc(d.nota)}</textarea>
         <button class="btn" type="submit">Guardar mis deseos</button>
       </form>
     </div>`;
