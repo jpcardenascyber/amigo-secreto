@@ -5,7 +5,8 @@
 --  Volver a ejecutarlo NO cambia PINs ni sorteos ya hechos.
 --  Quien no esté en la lista se retira, salvo que ya participe en un sorteo hecho
 --  (en ese caso usa primero "Reiniciar" en el panel).
---  Retirados a pedido del organizador: Jean Pierre Cardenas (3) y Abdias Manuel Cumapa (18).
+--  Jean Pierre Cardenas (3) fue retirado a pedido del organizador.
+--  Bryan Leon (7) y Abdias Cumapa (18) se agregaron después, cuando 12 ya habían sorteado.
 -- ════════════════════════════════════════════════════════════════
 do $$
 declare
@@ -15,6 +16,7 @@ declare
     ['4',  'Dany Nuñez',           'Dany Maribi Nuñez Vasquez'],
     ['5',  'Katherine Cardenas',   'Katherine Milagros Cardenas Chirhuana'],
     ['6',  'Ingrid Guerra',        'Ingrid Yomira Guerra Cabanillas'],
+    ['7',  'Bryan Leon',           'Bryan Alexandro Leon Reyes'],
     ['8',  'Julio Huerta',         'Julio Orlando Huerta Baldeon'],
     ['10', 'Jorge Moreno',         'Jorge Luis Moreno Juan De Dios'],
     ['11', 'Darwin Tangoa',        'Darwin Yonathan Tangoa More'],
@@ -24,6 +26,7 @@ declare
     ['15', 'Anthony Meza',         'Anthony Omar Meza Vera'],
     ['16', 'Luis Quispe',          'Luis Alexander Quispe Diaz'],
     ['17', 'Yeison Castañeda',     'Yeison Smit Castañeda Castro'],
+    ['18', 'Abdias Cumapa',        'Abdias Manuel Cumapa Ocumbe'],
     ['19', 'Cristhiam Tangoa',     'Cristhiam Anthony Tangoa More'],
     ['20', 'Juan Carlos More',     'Juan Carlos More Vilchez']
   ];
