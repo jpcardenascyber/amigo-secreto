@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#8f1d1d" />
   <meta property="og:title" content="Amigo Secreto 🎁 C&A Steel Group" />
-  <meta property="og:description" content="Entra con tu PIN y descubre a quién le regalas." />
+  <meta property="og:description" content="App en pausa hasta próximo aviso." />
   <title>Amigo Secreto · C&A Steel Group</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>" />
   <link rel="stylesheet" href="./src/style.css" />
@@ -15,22 +15,16 @@
   <header class="top">
     <div class="logo-wrap"><img src="./logo.svg" alt="C&A Steel Group" class="logo" /></div>
     <h1>Amigo Secreto <span aria-hidden="true">🎄</span></h1>
-    <button id="tema" class="tema" aria-label="Cambiar modo claro u oscuro">🌙</button>
   </header>
 
-  <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="sorteo" aria-selected="true">🎁 Mi sorteo</button>
-    <button role="tab" data-tab="deseos" aria-selected="false">📝 Mis deseos</button>
-    <button role="tab" data-tab="admin" aria-selected="false">🔒 Organizador</button>
-  </nav>
-
+  <!-- APP EN PAUSA desde el 23/12/2026. Para reactivarla: reanudar el proyecto en Supabase y revertir este commit. -->
   <main>
-    <section id="tab-sorteo" class="panel"></section>
-    <section id="tab-deseos" class="panel" hidden></section>
-    <section id="tab-admin" class="panel" hidden></section>
+    <section class="panel">
+      <div class="card">
+        <h2>App en pausa</h2>
+        <p class="suave">El Amigo Secreto está desactivado hasta próximo aviso. Si tienes dudas, consulta con el organizador.</p>
+      </div>
+    </section>
   </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="./src/main.js"></script>
 </body>
 </html>
